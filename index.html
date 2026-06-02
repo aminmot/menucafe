@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>کافه منو</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-mug-hot"></i>
+                <span>کافه منو</span>
+            </div>
+            <div class="nav-actions">
+                <button class="btn-qr-toggle" id="qrToggle" title="QR Code منو">
+                    <i class="fas fa-qrcode"></i>
+                </button>
+                <button class="btn-admin-toggle" id="adminToggle" title="پنل ادمین">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-icons">
+                <i class="fas fa-coffee"></i>
+                <i class="fas fa-cookie-bite"></i>
+                <i class="fas fa-utensils"></i>
+            </div>
+            <h1 class="hero-title">به کافه ما خوش آمدید</h1>
+            <p class="hero-subtitle">منوی ما را مشاهده کنید</p>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <i class="fas fa-layer-group"></i>
+                    <span id="statCategories">۰</span>
+                    <span>دسته‌بندی</span>
+                </div>
+                <div class="hero-stat">
+                    <i class="fas fa-box-open"></i>
+                    <span id="statProducts">۰</span>
+                    <span>محصول</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Bar -->
+    <section class="search-section">
+        <div class="search-container">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" class="search-input" id="searchInput" placeholder="جستجو در منو...">
+            <button class="search-clear" id="searchClear">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- Category Tabs -->
+    <section class="categories-section">
+        <div class="categories-container" id="categoriesContainer">
+            <button class="category-tab active" data-category="all">
+                <i class="fas fa-th-large"></i>
+                <span>همه</span>
+            </button>
+            <!-- Categories will be dynamically added here -->
+        </div>
+    </section>
+
+    <!-- Menu Items Grid -->
+    <section class="menu-section">
+        <div class="menu-container" id="menuContainer">
+            <!-- Menu items will be dynamically loaded here -->
+        </div>
+    </section>
+
+    <!-- Empty State -->
+    <div class="empty-state" id="emptyState" style="display: none;">
+        <div class="empty-state-icon">
+            <i class="fas fa-inbox"></i>
+        </div>
+        <h3>محصولی یافت نشد</h3>
+        <p>لطفاً عبارت دیگری را جستجو کنید</p>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <i class="fas fa-mug-hot"></i>
+                <span>کافه منو</span>
+            </div>
+            <div class="footer-links">
+                <a href="#" title="اینستاگرام">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="#" title="تلگرام">
+                    <i class="fab fa-telegram"></i>
+                </a>
+                <a href="#" title="واتساپ">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+                <a href="#" title="توییتر">
+                    <i class="fab fa-x-twitter"></i>
+                </a>
+            </div>
+            <p class="footer-text">
+                <i class="fas fa-heart"></i>
+                ساخته شده با عشق
+            </p>
+        </div>
+    </footer>
+
+    <!-- Admin Panel Overlay -->
+    <div class="admin-overlay" id="adminOverlay">
+        <div class="admin-panel">
+            <div class="admin-header">
+                <h2><i class="fas fa-cog"></i> پنل مدیریت</h2>
+                <button class="admin-close" id="adminClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <!-- Admin Login -->
+            <div class="admin-login" id="adminLogin">
+                <div class="login-card">
+                    <i class="fas fa-lock"></i>
+                    <h3>ورود به پنل مدیریت</h3>
+                    <input type="password" class="login-input" id="loginPassword" placeholder="رمز عبور">
+                    <button class="btn-login" id="btnLogin">ورود</button>
+                    <p class="login-hint">رمز پیش‌فرض: admin</p>
+                </div>
+            </div>
+
+            <!-- Admin Dashboard -->
+            <div class="admin-dashboard" id="adminDashboard" style="display: none;">
+                <!-- Add Product Form -->
+                <div class="admin-section">
+                    <h3><i class="fas fa-plus-circle"></i> افزودن محصول</h3>
+                    <form class="product-form" id="productForm">
+                        <div class="form-group">
+                            <label for="productName">نام محصول</label>
+                            <input type="text" class="form-input" id="productName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="productCategory">دسته‌بندی</label>
+                            <select class="form-input" id="productCategory" required>
+                                <option value="">انتخاب دسته‌بندی</option>
+                                <option value="نوشیدنی گرم">نوشیدنی گرم</option>
+                                <option value="نوشیدنی سرد">نوشیدنی سرد</option>
+                                <option value="قهوه">قهوه</option>
+                                <option value="چای">چای</option>
+                                <option value="دسر">دسر</option>
+                                <option value="پیش‌غذا">پیش‌غذا</option>
+                                <option value="غذای اصلی">غذای اصلی</option>
+                                <option value="کیک">کیک</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="productPrice">قیمت (تومان)</label>
+                            <input type="number" class="form-input" id="productPrice" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="productDescription">توضیحات</label>
+                            <textarea class="form-input" id="productDescription" rows="3" placeholder="توضیحات محصول..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="productImage">عکس محصول</label>
+                            <div class="image-upload" id="imageUpload">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>کلیک کنید یا عکس را بکشید</p>
+                                <input type="file" id="productImage" accept="image/*">
+                            </div>
+                            <div class="image-preview" id="imagePreview" style="display: none;">
+                                <img src="" alt="پیش‌نمایش">
+                                <button type="button" class="remove-image" id="removeImage">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn-submit">
+                                <i class="fas fa-plus"></i> افزودن محصول
+                            </button>
+                            <button type="button" class="btn-update" id="btnUpdate" style="display: none;">
+                                <i class="fas fa-save"></i> بروزرسانی
+                            </button>
+                            <button type="button" class="btn-cancel" id="btnCancel" style="display: none;">
+                                <i class="fas fa-times"></i> انصراف
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Products List -->
+                <div class="admin-section">
+                    <div class="products-list-header">
+                        <h3><i class="fas fa-list"></i> لیست محصولات</h3>
+                        <button class="btn-export" id="btnExport">
+                            <i class="fas fa-download"></i> خروجی JSON
+                        </button>
+                    </div>
+                    <div class="products-list" id="productsList">
+                        <!-- Products will be listed here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span class="toast-message"></span>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
